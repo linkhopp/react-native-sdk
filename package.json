@@ -1,0 +1,61 @@
+{
+  "name": "linkhopp-react-native",
+  "version": "1.1.0",
+  "description": "Deferred deep links for React Native and Expo. Token-based, no device fingerprinting, flat price per app, contract with a German company.",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib/",
+    "src/",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "clean": "rm -rf lib",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "deep-linking",
+    "deferred-deep-linking",
+    "deferred-deep-links",
+    "app-links",
+    "universal-links",
+    "install-referrer",
+    "firebase-dynamic-links",
+    "linkhopp"
+  ],
+  "author": "LinkHopp",
+  "license": "MIT",
+  "homepage": "https://linkhopp.com",
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "react-native": ">=0.65.0",
+    "@react-native-async-storage/async-storage": ">=1.21.0",
+    "@react-native-clipboard/clipboard": ">=1.14.0",
+    "expo-application": ">=5.0.0",
+    "react-native-play-install-referrer": ">=1.1.0"
+  },
+  "devDependencies": {
+    "@types/react-native": "^0.72.0",
+    "typescript": "^5.3.0",
+    "@react-native-async-storage/async-storage": "^1.21.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^20.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@react-native-clipboard/clipboard": {
+      "optional": true
+    },
+    "expo-application": {
+      "optional": true
+    },
+    "react-native-play-install-referrer": {
+      "optional": true
+    }
+  }
+}
