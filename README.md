@@ -8,23 +8,30 @@ LinkHopp is a service for business customers. Prices are on
 <https://linkhopp.com/pricing>. Documentation:
 <https://linkhopp.com/docs/react-native>.
 
-These instructions describe version **1.1.0**. Use the registry commands below
-once that version is available on npm. To test an unpublished release candidate,
-replace `linkhopp-react-native@1.1.0` with the supplied
-`./linkhopp-react-native-1.1.0.tgz` archive.
+These instructions describe version **1.1.0**. Use the registry commands below.
 
 ## What works, honestly
 
 Each LinkHopp project gets its own link address: `https://<subdomain>.linkhopp.com/<code>`.
 Links open your app (instead of the browser) **only after** you have entered
 your app data (iOS Team ID and Bundle ID, Android package and SHA-256
-fingerprint) in the dashboard under **App verbinden** (the dashboard label is German) and set your project
+fingerprint) in the dashboard under **Connect app** (German dashboard: *App verbinden*) and set your project
 address there. Until then the address publishes no app association files and
 links open in the browser.
 
+Projects on the Starter plan or higher can also connect a custom domain of
+their own (in the dashboard under **Settings**: 1 domain on Starter, 3 on Pro,
+10 on Business). The verification files are then served on that domain as
+well, and your app has to know that domain too. **Opening the app through a
+custom domain has not yet been checked on a device.**
+
+**This package has so far only been tested with mocked native modules, not on
+a device or emulator** (see "Test status"). The table below describes what the
+code is built to do, not what has been verified on a device.
+
 | | Android | iOS |
 | --- | --- | --- |
-| Link opens the installed app | yes, after "App verbinden" + intent filter for `<subdomain>.linkhopp.com` | yes, after "App verbinden" + Associated Domain `applinks:<subdomain>.linkhopp.com` |
+| Link opens the installed app | yes, after "Connect app" + intent filter for `<subdomain>.linkhopp.com` | yes, after "Connect app" + Associated Domain `applinks:<subdomain>.linkhopp.com` |
 | Deferred link after install | yes: Play Install Referrer token (needs `expo-application` or `react-native-play-install-referrer`) | only from a user action: `redeemClipboardLink()` reads a `linkhopp:<token>` clipboard value |
 | Anything else | no device matching: without a token there is no match | same |
 
@@ -214,8 +221,10 @@ self-written `NativeModules.LinkHoppInstallReferrer`.
 
 ## Test status
 
-- Unit tests cover direct resolution, duplicate startup notifications, failure
-  recovery, Play Install Referrer and clipboard matching.
+- The package was built with unit tests for direct resolution, duplicate
+  startup notifications, failure recovery, Play Install Referrer and clipboard
+  matching. This repository holds the files of the published 1.1.0 package;
+  the test setup is added here with version 1.1.1.
 - Device verification for this React Native package is pending. The older
   deferred flow was exercised with the Flutter SDK on 15 Nov 2026 on a Play
   Store emulator and an iPhone.
@@ -258,8 +267,11 @@ The SDK reads the clipboard when the app calls `redeemClipboardLink()`.
 
 ## Development
 
+The test setup (tests, `tsconfig.json`, lockfile) is added to this repository
+with version 1.1.1. From then on:
+
 ```bash
-npm install && npm run typecheck && npm test
+npm ci && npm run typecheck && npm test
 ```
 
 ## License
