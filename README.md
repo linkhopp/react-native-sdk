@@ -8,7 +8,7 @@ LinkHopp is a service for business customers. Prices are on
 <https://linkhopp.com/pricing>. Documentation:
 <https://linkhopp.com/docs/react-native>.
 
-These instructions describe version **1.1.0**. Use the registry commands below.
+These instructions describe version **1.1.1**. Use the registry commands below.
 
 ## What works, honestly
 
@@ -46,7 +46,7 @@ from a button the user taps. iOS 16+ shows a paste prompt; ask for consent first
 ### Expo (managed or prebuild)
 
 ```bash
-npx expo install linkhopp-react-native@1.1.0 @react-native-async-storage/async-storage expo-application
+npx expo install linkhopp-react-native@1.1.1 @react-native-async-storage/async-storage expo-application
 # optional, only for the iOS clipboard path:
 npx expo install @react-native-clipboard/clipboard
 ```
@@ -71,7 +71,7 @@ Add App Links / Universal Links in `app.json`, using your project address
 ### Bare React Native
 
 ```bash
-npm install linkhopp-react-native@1.1.0 @react-native-async-storage/async-storage
+npm install linkhopp-react-native@1.1.1 @react-native-async-storage/async-storage
 npm install react-native-play-install-referrer      # Android deferred link
 # optional, iOS clipboard path:
 npm install @react-native-clipboard/clipboard

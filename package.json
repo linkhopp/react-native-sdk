@@ -1,6 +1,6 @@
 {
   "name": "linkhopp-react-native",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Deferred deep links for React Native and Expo. Token-based, no device fingerprinting, flat price per app, contract with a German company.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -32,6 +32,13 @@
   "author": "LinkHopp",
   "license": "MIT",
   "homepage": "https://linkhopp.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/linkhopp/react-native-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/linkhopp/react-native-sdk/issues"
+  },
   "peerDependencies": {
     "react": ">=17.0.0",
     "react-native": ">=0.65.0",

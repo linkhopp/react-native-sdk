@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.1
+
+- `package.json`: `repository` and `bugs` now point to
+  https://github.com/linkhopp/react-native-sdk, so npm links to the source.
+- README: 1.1.0 is published (the "once available" wording is gone); the
+  dashboard labels are the English ones ("Connect app", "Settings"); custom
+  domains (Starter plan or higher) are mentioned, with the note that opening
+  the app through a custom domain has not yet been checked on a device; the
+  test caveat (only mocked native modules, not on a device or emulator) now
+  stands directly at the "What works" table.
+- No change to the SDK code. The clipboard is cleared only after a confirmed
+  match (`redeemClipboardLink()`), as before.
+
 ## 1.1.0
 
 - `getInitialLink()` and `handleLink()` resolve installed-app links through
