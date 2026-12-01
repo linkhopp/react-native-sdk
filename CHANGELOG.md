@@ -11,7 +11,12 @@
   test caveat (only mocked native modules, not on a device or emulator) now
   stands directly at the "What works" table.
 - No change to the SDK code. The clipboard is cleared only after a confirmed
-  match (`redeemClipboardLink()`), as before.
+  match (`redeemClipboardLink()`), as before; four new tests now cover this
+  (no match, missing link, HTTP error, network error).
+- The repository now builds on its own: `tsconfig.json`, the vitest tests
+  (`test/`), `vitest.config.mts` and a lockfile are part of it, so `npm ci`,
+  `npm run typecheck`, `npm test` and `npm publish` work in a fresh clone.
+  Tests and config are not part of the npm package (`files` is unchanged).
 
 ## 1.1.0
 
