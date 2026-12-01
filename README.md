@@ -221,10 +221,9 @@ self-written `NativeModules.LinkHoppInstallReferrer`.
 
 ## Test status
 
-- The package was built with unit tests for direct resolution, duplicate
-  startup notifications, failure recovery, Play Install Referrer and clipboard
-  matching. This repository holds the files of the published 1.1.0 package;
-  the test setup is added here with version 1.1.1.
+- Unit tests (`test/`) cover direct resolution, duplicate startup
+  notifications, failure recovery, Play Install Referrer and clipboard matching,
+  including that the clipboard is only cleared after a confirmed match.
 - Device verification for this React Native package is pending. The older
   deferred flow was exercised with the Flutter SDK on 15 Nov 2026 on a Play
   Store emulator and an iPhone.
@@ -266,9 +265,6 @@ The SDK reads the clipboard when the app calls `redeemClipboardLink()`.
   caller and does not trigger the listener.
 
 ## Development
-
-The test setup (tests, `tsconfig.json`, lockfile) is added to this repository
-with version 1.1.1. From then on:
 
 ```bash
 npm ci && npm run typecheck && npm test
